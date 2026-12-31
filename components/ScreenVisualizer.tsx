@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
 import { CinemaScreen, Language } from '../types';
-import { HUMAN_HEIGHT, UI_TEXT } from '../constants';
+import { HUMAN_HEIGHT, UI_TEXT, formatNumber } from '../constants';
 
 interface ScreenVisualizerProps {
   screens: CinemaScreen[];
@@ -134,7 +134,7 @@ const ScreenVisualizer: React.FC<ScreenVisualizerProps> = ({ screens, highlightI
                     className="fill-white text-[1px] font-bold"
                     style={{ fontSize: '0.8px' }}
                   >
-                    {name} ({screen.width}m x {screen.height}m)
+                    {name} ({formatNumber(screen.width)}m x {formatNumber(screen.height)}m)
                   </text>
                 )}
               </g>

@@ -16,6 +16,11 @@ describe('SCREEN_DATA', () => {
     expect(screen.height).toBeGreaterThan(0);
   });
 
+  it.each(SCREEN_DATA)('$id has source and verifiedAt', (screen) => {
+    expect(screen.source.trim().length).toBeGreaterThan(0);
+    expect(screen.verifiedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+  });
+
   it.each(SCREEN_DATA)('$id area matches width * height', (screen) => {
     // Areas are stored rounded to 2 decimal places. Tolerance is 0.05 rather
     // than 0.01 because officially published width/height are themselves

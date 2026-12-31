@@ -14,6 +14,8 @@ export interface CinemaScreen {
   location: string;  // English Location key
   locationZh: string;// Chinese Location
   region: Region;
+  source: string;    // Where the size/spec came from
+  verifiedAt: string; // ISO date last verified (YYYY-MM-DD)
 }
 
 export type SortOption = 'area' | 'width' | 'height';

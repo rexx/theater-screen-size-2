@@ -18,8 +18,8 @@ export const UI_TEXT: Record<string, Record<Language, string>> = {
     en: 'REGIONS',
   },
   searchPlaceholder: {
-    zh: '搜尋影廳名稱、地點...',
-    en: 'Search cinema, location...',
+    zh: '搜尋影廳、地點、音響...',
+    en: 'Search cinema, location, audio...',
   },
   sortByArea: {
     zh: '依面積排序',
@@ -97,7 +97,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 638,
     location: 'Keelung',
     locationZh: '基隆',
-    region: 'North'
+    region: 'North',
+    source: '海科館官方（約值）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'n-02',
@@ -111,7 +113,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 583.34,
     location: 'Taipei',
     locationZh: '台北',
-    region: 'North'
+    region: 'North',
+    source: '美麗華官網',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'n-03',
@@ -125,7 +129,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 264,
     location: 'Taipei',
     locationZh: '台北',
-    region: 'North'
+    region: 'North',
+    source: 'PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'n-04',
@@ -139,7 +145,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 264,
     location: 'Taipei',
     locationZh: '台北',
-    region: 'North'
+    region: 'North',
+    source: 'PTT Theater 整理文（st40182）；威秀官方（音響）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'n-05',
@@ -153,7 +161,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 248.24,
     location: 'New Taipei',
     locationZh: '新北',
-    region: 'North'
+    region: 'North',
+    source: 'PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'n-06',
@@ -167,7 +177,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 244.95,
     location: 'New Taipei',
     locationZh: '新北',
-    region: 'North'
+    region: 'North',
+    source: 'PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'n-07',
@@ -181,7 +193,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 200,
     location: 'Taipei',
     locationZh: '台北',
-    region: 'North'
+    region: 'North',
+    source: '樂聲官方宣稱',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'n-09',
@@ -195,7 +209,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 103.60,
     location: 'Taipei',
     locationZh: '台北',
-    region: 'North'
+    region: 'North',
+    source: 'PTT Theater 整理文（st40182，官方未公布）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 't-01',
@@ -209,7 +225,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 200.00,
     location: 'Taoyuan',
     locationZh: '桃園',
-    region: 'North'
+    region: 'North',
+    source: 'PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 't-02',
@@ -223,7 +241,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 174.44,
     location: 'Taoyuan',
     locationZh: '桃園',
-    region: 'North'
+    region: 'North',
+    source: 'PTT Theater 整理文（st40182）；台灣影院指南（音響）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 't-03',
@@ -237,7 +257,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 172.66,
     location: 'Hsinchu',
     locationZh: '新竹',
-    region: 'North'
+    region: 'North',
+    source: 'PTT Theater 整理文（st40182）；鏡週刊（雷射升級）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 't-04',
@@ -251,7 +273,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 119.00,
     location: 'Taoyuan',
     locationZh: '桃園',
-    region: 'North'
+    region: 'North',
+    source: 'PTT Theater 整理文（st40182，官方未公布）',
+    verifiedAt: '2026-12-30',
   },
 
   // --- Central (Taichung, Changhua) ---
@@ -267,7 +291,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 172.02,
     location: 'Taichung',
     locationZh: '台中',
-    region: 'Central'
+    region: 'Central',
+    source: 'PTT Theater 整理文（st40182）；工商時報（雷射升級）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'c-03',
@@ -281,7 +307,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 102.3,
     location: 'Taichung',
     locationZh: '台中',
-    region: 'Central'
+    region: 'Central',
+    source: '鏡週刊（LUXE 改裝）；尺寸為整理值',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'c-02',
@@ -295,7 +323,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 98.00,
     location: 'Taichung',
     locationZh: '台中',
-    region: 'Central'
+    region: 'Central',
+    source: 'LG 新聞稿（LED 廳）；PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
 
   // --- South (Chiayi, Tainan, Kaohsiung) ---
@@ -311,7 +341,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 265.96,
     location: 'Tainan',
     locationZh: '台南',
-    region: 'South'
+    region: 'South',
+    source: 'PTT Theater 整理文（st40182）；自由娛樂（升級消息）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 's-02',
@@ -325,7 +357,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 264.45,
     location: 'Chiayi',
     locationZh: '嘉義',
-    region: 'South'
+    region: 'South',
+    source: 'PTT Theater 整理文（st40182）；in89 官網（名稱）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 's-08',
@@ -339,7 +373,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 220,
     location: 'Kaohsiung',
     locationZh: '高雄',
-    region: 'South'
+    region: 'South',
+    source: '秀泰官網（ScreenX 改裝）；PTT Theater 整理文（主銀幕尺寸）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 's-03',
@@ -353,7 +389,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 215.25,
     location: 'Chiayi',
     locationZh: '嘉義',
-    region: 'South'
+    region: 'South',
+    source: 'PTT Theater 整理文（st40182，官方未公布）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 's-04',
@@ -367,7 +405,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 160,
     location: 'Kaohsiung',
     locationZh: '高雄',
-    region: 'South'
+    region: 'South',
+    source: '國賓官網（廳別）；PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 's-05',
@@ -381,7 +421,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 154.66,
     location: 'Kaohsiung',
     locationZh: '高雄',
-    region: 'South'
+    region: 'South',
+    source: '秀泰官網（約 19×8）；高度為整理值',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 's-06',
@@ -395,7 +437,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 130.38,
     location: 'Kaohsiung',
     locationZh: '高雄',
-    region: 'South'
+    region: 'South',
+    source: 'Cinema Guide；PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
 
   // --- East / Islands ---
@@ -411,7 +455,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 255.6,
     location: 'Hualien',
     locationZh: '花蓮',
-    region: 'East'
+    region: 'East',
+    source: 'PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
 
   // --- Historical ---
@@ -427,7 +473,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 337.5,
     location: 'New Taipei',
     locationZh: '新北',
-    region: 'Historical'
+    region: 'Historical',
+    source: '聯合新聞網（歇業）；PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'h-02',
@@ -441,7 +489,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 624.8,
     location: 'Keelung',
     locationZh: '基隆',
-    region: 'Historical'
+    region: 'Historical',
+    source: 'PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'h-03',
@@ -455,7 +505,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 238.43,
     location: 'Taipei',
     locationZh: '台北',
-    region: 'Historical'
+    region: 'Historical',
+    source: 'ETtoday（音響）；PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'h-04',
@@ -469,7 +521,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 132.44,
     location: 'Taichung',
     locationZh: '台中',
-    region: 'Historical'
+    region: 'Historical',
+    source: 'PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'h-06',
@@ -483,7 +537,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 89.375,
     location: 'Taichung',
     locationZh: '台中',
-    region: 'Historical'
+    region: 'Historical',
+    source: 'PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'h-08',
@@ -497,7 +553,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 164,
     location: 'Kaohsiung',
     locationZh: '高雄',
-    region: 'Historical'
+    region: 'Historical',
+    source: 'PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'h-09',
@@ -511,7 +569,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 160.19,
     location: 'Taipei',
     locationZh: '台北',
-    region: 'Historical'
+    region: 'Historical',
+    source: '中央社（歇業）；PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'h-10',
@@ -525,7 +585,9 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 102.3,
     location: 'Tainan',
     locationZh: '台南',
-    region: 'Historical'
+    region: 'Historical',
+    source: '國賓公告／中央社（歇業）；PTT Theater 整理文（st40182）',
+    verifiedAt: '2026-12-30',
   },
   {
     id: 'h-11',
@@ -539,8 +601,12 @@ export const SCREEN_DATA: CinemaScreen[] = [
     area: 264,
     location: 'Kinmen',
     locationZh: '金門',
-    region: 'Historical'
+    region: 'Historical',
+    source: '金獅官網 FAQ；自由時報（歇業）',
+    verifiedAt: '2026-12-30',
   },
 ];
 
 export const HUMAN_HEIGHT = 1.75;
+// Consistent two-decimal display for dimensions and areas.
+export const formatNumber = (value: number): string => value.toFixed(2);

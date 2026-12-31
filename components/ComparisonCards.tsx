@@ -1,5 +1,6 @@
 import React from 'react';
 import { CinemaScreen, Language } from '../types';
+import { formatNumber } from '../constants';
 
 interface ComparisonCardsProps {
     screens: CinemaScreen[];
@@ -40,15 +41,19 @@ const ComparisonCards: React.FC<ComparisonCardsProps> = ({ screens, onHover, onS
                                 <div className="text-xs text-slate-500 mt-0.5">{location}</div>
                             </div>
                             <div className="text-right">
-                                <div className="text-lg font-bold text-white leading-none">{screen.area}</div>
+                                <div className="text-lg font-bold text-white leading-none">{formatNumber(screen.area)}</div>
                                 <div className="text-[10px] text-slate-500">m²</div>
                             </div>
                         </div>
 
                         <div className="flex items-center justify-between text-xs text-slate-400 border-t border-slate-800 pt-2 mt-2">
-                             <span className="bg-slate-800 px-1.5 py-0.5 rounded text-[10px] text-slate-300">{type}</span>
-                             <span className="font-mono">{screen.width}m × {screen.height}m</span>
+                             <span className="flex items-center gap-1.5">
+                                 <span className="bg-slate-800 px-1.5 py-0.5 rounded text-[10px] text-slate-300">{type}</span>
+                                 {screen.audio !== '-' && <span className="bg-slate-800 px-1.5 py-0.5 rounded text-[10px] text-slate-400">{screen.audio}</span>}
+                             </span>
+                             <span className="font-mono">{formatNumber(screen.width)}m × {formatNumber(screen.height)}m</span>
                         </div>
+                        <div className="text-[10px] text-slate-600 mt-2">{screen.source}（{screen.verifiedAt} 查證）</div>
                     </div>
                 );
             })}

@@ -60,7 +60,9 @@ const App: React.FC = () => {
                 screen.locationZh.includes(q) ||
                 screen.location.toLowerCase().includes(q) ||
                 screen.type.toLowerCase().includes(q) ||
-                screen.typeEn.toLowerCase().includes(q)
+                screen.typeEn.toLowerCase().includes(q) ||
+                screen.audio.toLowerCase().includes(q) ||
+                screen.source.toLowerCase().includes(q)
             );
         }
 

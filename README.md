@@ -2,6 +2,8 @@
 
 A React application to visually compare cinema screen sizes in Taiwan.
 
+Live site: https://rexx.github.io/theater-screen-size-2/
+
 ## Features
 
 - **Visual Comparison**: Interactive SVG overlay of different screen sizes.
@@ -15,7 +17,7 @@ This project uses Vite + React + TypeScript.
 
 ### Prerequisites
 
-- Node.js (v18 or later recommended)
+- Node.js (>=24)
 
 ### Setup
 

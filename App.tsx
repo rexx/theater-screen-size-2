@@ -148,14 +148,9 @@ const App: React.FC = () => {
                     </div>
                     {/* Horizontal scrolling container for regions */}
                     <div 
-                        className="flex-1 flex flex-nowrap gap-1.5 overflow-x-auto -mr-1 pr-1" 
+                        className="no-scrollbar flex-1 flex flex-nowrap gap-1.5 overflow-x-auto -mr-1 pr-1" 
                         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
                     >
-                        <style>{`
-                            div::-webkit-scrollbar {
-                                display: none;
-                            }
-                        `}</style>
                         {REGIONS.map((region) => (
                             <button
                                 key={region.id}

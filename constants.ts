@@ -13,10 +13,6 @@ export const UI_TEXT: Record<string, Record<Language, string>> = {
     zh: '台灣影廳大銀幕尺寸比一比',
     en: 'Taiwan Cinema Screen Size',
   },
-  selectRegion: {
-    zh: '請於選單選擇區域',
-    en: 'Please select a region from the menu',
-  },
   regionsLabel: {
     zh: '區域',
     en: 'REGIONS',
@@ -382,7 +378,7 @@ export const SCREEN_DATA: CinemaScreen[] = [
     audio: 'Dolby 7.1',
     width: 19.00,
     height: 8.14,
-    area: 154.71,
+    area: 154.66,
     location: 'Kaohsiung',
     locationZh: '高雄',
     region: 'South'

@@ -14,6 +14,7 @@ export default defineConfig({
         name: '台灣影廳大銀幕尺寸比一比',
         short_name: '影廳比一比',
         description: '專業的台灣影廳銀幕尺寸視覺化比較工具，包含 IMAX, LUXE, Titan 等各大影城數據。',
+        lang: 'zh-TW',
         start_url: './',
         display: 'standalone',
         background_color: '#0f172a',

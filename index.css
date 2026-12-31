@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+@layer base {
+  /* Tailwind v4 preflight defaults buttons to cursor: default; restore pointer */
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --animate-fade-in-up: fade-in-up 0.4s ease-out both;

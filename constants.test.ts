@@ -17,7 +17,9 @@ describe('SCREEN_DATA', () => {
   });
 
   it.each(SCREEN_DATA)('$id area matches width * height', (screen) => {
-    // Areas are stored rounded to 2 decimal places.
-    expect(Math.abs(screen.area - screen.width * screen.height)).toBeLessThan(0.01);
+    // Areas are stored rounded to 2 decimal places. Tolerance is 0.05 rather
+    // than 0.01 because officially published width/height are themselves
+    // rounded, so their product can differ from a published area by more.
+    expect(Math.abs(screen.area - screen.width * screen.height)).toBeLessThan(0.05);
   });
 });

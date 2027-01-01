@@ -4,7 +4,7 @@ import { SortOption, ViewMode, Region, Language } from './types';
 import ScreenVisualizer from './components/ScreenVisualizer';
 import ScreenTable from './components/ScreenTable';
 import ComparisonCards from './components/ComparisonCards';
-import { Clapperboard, List, Grid, MapPin, Info, Languages, Search, ChevronDown, Sun, Moon } from 'lucide-react';
+import { Clapperboard, List, Grid, MapPin, Info, Languages, Search, ChevronDown } from 'lucide-react';
 
 const App: React.FC = () => {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -14,28 +14,16 @@ const App: React.FC = () => {
   const [selectedRegions, setSelectedRegions] = useState<Region[]>(['North']); // Default to North
   const [language, setLanguage] = useState<Language>('zh');
   const [searchQuery, setSearchQuery] = useState('');
-  // Initial class was set pre-paint in index.html (manual choice or device).
-  const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains('dark'));
-
-  // Follow device changes until the user makes a manual choice.
+  // Theme follows the device: initial class set pre-paint in index.html,
+  // then track prefers-color-scheme changes live. No manual override.
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = (e: MediaQueryListEvent) => {
-      if (!localStorage.getItem('theme')) {
-        document.documentElement.classList.toggle('dark', e.matches);
-        setIsDark(e.matches);
-      }
+      document.documentElement.classList.toggle('dark', e.matches);
     };
     mq.addEventListener('change', onChange);
     return () => mq.removeEventListener('change', onChange);
   }, []);
-
-  const toggleTheme = () => {
-    const next = !isDark;
-    document.documentElement.classList.toggle('dark', next);
-    localStorage.setItem('theme', next ? 'dark' : 'light');
-    setIsDark(next);
-  };
 
   const toggleRegion = (regionId: Region) => {
     setSelectedRegions(prev => 
@@ -112,23 +100,13 @@ const App: React.FC = () => {
             </h1>
           </div>
           
-          <div className="flex-none ml-2 flex items-center gap-2">
-          <button
-            onClick={toggleTheme}
-            className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 transition-colors text-slate-700 dark:text-slate-300"
-            title={isDark ? (language === 'zh' ? '切換為淺色' : 'Switch to light mode') : (language === 'zh' ? '切換為深色' : 'Switch to dark mode')}
-            aria-label={isDark ? (language === 'zh' ? '切換為淺色' : 'Switch to light mode') : (language === 'zh' ? '切換為深色' : 'Switch to dark mode')}
-          >
-            {isDark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-          </button>
           <button
             onClick={toggleLanguage}
-            className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 transition-colors text-slate-700 dark:text-slate-300"
+            className="flex-none ml-2 p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 transition-colors text-slate-700 dark:text-slate-300"
             title={language === 'zh' ? 'Switch to English' : '切換為中文'}
           >
             <Languages className="w-5 h-5" />
           </button>
-          </div>
       </header>
 
       {/* Main Content Dashboard Layout */}

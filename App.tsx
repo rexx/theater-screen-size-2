@@ -176,7 +176,7 @@ const App: React.FC = () => {
                  </div>
 
                  {/* Row 2: Tools rearranged: ViewToggle -> Search -> Sort */}
-                 <div className="flex items-center gap-2 min-w-0">
+                 <div className="flex items-center gap-2 min-w-0 [&>*]:min-w-0">
                     
                     {/* 1. View Toggles (Moved to Left) */}
                     <div className="flex-none flex bg-slate-100 dark:bg-slate-800/50 p-0.5 rounded-lg border border-slate-300/70 dark:border-slate-700/50">
@@ -201,7 +201,7 @@ const App: React.FC = () => {
                     </div>
 
                     {/* 2. Search Input (Middle, Flex Grow) */}
-                    <div className="relative flex-1 min-w-0 group">
+                    <div className="relative flex-1 group">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500 group-focus-within:text-cyan-700 dark:group-focus-within:text-cyan-400 transition-colors" />
                         <input 
                             type="text"

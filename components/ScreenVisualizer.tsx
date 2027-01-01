@@ -42,7 +42,7 @@ const ScreenVisualizer: React.FC<ScreenVisualizerProps> = ({ screens, highlightI
 
   const getColor = (index: number, id: string) => {
     const isHighlighted = highlightId === id;
-    if (highlightId && !isHighlighted) return 'stroke-slate-700 fill-transparent opacity-30';
+    if (highlightId && !isHighlighted) return 'stroke-slate-300 dark:stroke-slate-700 fill-transparent opacity-30';
     
     // Gradient of colors for the stack
     const colors = [
@@ -66,7 +66,7 @@ const ScreenVisualizer: React.FC<ScreenVisualizerProps> = ({ screens, highlightI
 
   return (
     <div 
-        className="w-full h-full bg-slate-950 relative overflow-hidden flex items-end justify-center p-1 sm:p-2 lg:p-4"
+        className="w-full h-full bg-slate-50 dark:bg-slate-950 relative overflow-hidden flex items-end justify-center p-1 sm:p-2 lg:p-4"
         onClick={() => onSelect && onSelect(null)} // Click background to deselect
     >
       <svg
@@ -83,7 +83,7 @@ const ScreenVisualizer: React.FC<ScreenVisualizerProps> = ({ screens, highlightI
                 patternUnits="userSpaceOnUse"
                 patternTransform={`translate(0, ${gridOffsetY})`}
             >
-                <path d={`M ${GRID_SIZE} 0 L 0 0 0 ${GRID_SIZE}`} fill="none" stroke="#1e293b" strokeWidth="0.1" />
+                <path d={`M ${GRID_SIZE} 0 L 0 0 0 ${GRID_SIZE}`} fill="none" className="stroke-slate-300 dark:stroke-slate-800" strokeWidth="0.1" />
             </pattern>
         </defs>
 
@@ -96,7 +96,7 @@ const ScreenVisualizer: React.FC<ScreenVisualizerProps> = ({ screens, highlightI
             y1={maxDimensions.height} 
             x2={maxDimensions.width} 
             y2={maxDimensions.height} 
-            stroke="#475569" 
+            className="stroke-slate-400 dark:stroke-slate-600" 
             strokeWidth="0.1" 
         />
 
@@ -131,7 +131,7 @@ const ScreenVisualizer: React.FC<ScreenVisualizerProps> = ({ screens, highlightI
                     x={maxDimensions.width / 2}
                     y={y - 0.5}
                     textAnchor="middle"
-                    className="fill-white text-[1px] font-bold"
+                    className="fill-slate-900 dark:fill-white text-[1px] font-bold"
                     style={{ fontSize: '0.8px' }}
                   >
                     {name} ({formatNumber(screen.width)}m x {formatNumber(screen.height)}m)
@@ -164,23 +164,23 @@ const ScreenVisualizer: React.FC<ScreenVisualizerProps> = ({ screens, highlightI
         {/* Group positioned so that (0,0) is the TOP of the human figure */}
         <g transform={`translate(${maxDimensions.width / 2 - 0.2}, ${maxDimensions.height - HUMAN_HEIGHT})`}>
              {/* Head */}
-             <circle cx="0.2" cy={headRadius} r={headRadius} className="fill-yellow-400" />
+             <circle cx="0.2" cy={headRadius} r={headRadius} className="fill-yellow-500 dark:fill-yellow-400" />
              {/* Body */}
-             <rect x="0" y={headDiameter} width="0.4" height={bodyHeight} className="fill-yellow-400" rx="0.05" />
+             <rect x="0" y={headDiameter} width="0.4" height={bodyHeight} className="fill-yellow-500 dark:fill-yellow-400" rx="0.05" />
              
-             <text x="0.6" y="1.2" className="fill-yellow-400 text-[0.5px]" style={{fontSize: '0.6px'}}>
+             <text x="0.6" y="1.2" className="fill-yellow-500 dark:fill-yellow-400 text-[0.5px]" style={{fontSize: '0.6px'}}>
                 {t.humanLabel[language]}
              </text>
         </g>
       </svg>
       
       {/* Hover/Tap Hint - Overlay Top Left */}
-      <div className="absolute top-2 left-2 lg:top-4 lg:left-4 text-slate-500 text-[10px] lg:text-xs px-2 py-1 bg-slate-900/50 rounded border border-slate-800/50 pointer-events-none backdrop-blur-sm">
+      <div className="absolute top-2 left-2 lg:top-4 lg:left-4 text-slate-500 text-[10px] lg:text-xs px-2 py-1 bg-white/80 dark:bg-slate-900/50 rounded border border-slate-200/70 dark:border-slate-800/50 pointer-events-none backdrop-blur-sm">
         {t.clickHint[language]}
       </div>
 
       {/* Scale Legend - Overlay Top Right */}
-      <div className="absolute top-2 right-2 lg:top-4 lg:right-4 text-slate-500 text-[10px] lg:text-xs font-mono bg-slate-950/50 px-2 py-1 rounded pointer-events-none backdrop-blur-sm">
+      <div className="absolute top-2 right-2 lg:top-4 lg:right-4 text-slate-500 text-[10px] lg:text-xs font-mono bg-white/70 dark:bg-slate-950/50 px-2 py-1 rounded pointer-events-none backdrop-blur-sm">
         {t.scalePrefix[language]}{GRID_SIZE} {t.meters[language]}
       </div>
     </div>

@@ -131,7 +131,7 @@ const App: React.FC = () => {
         <div className="
             flex-1 lg:flex-none 
             min-h-0
-            w-full landscape:w-[320px] lg:w-[400px] xl:w-[460px] 
+            w-full landscape:w-[360px] lg:w-[440px] xl:w-[500px] 
             flex flex-col 
             bg-slate-900/30 border-t border-slate-800 
             landscape:border-t-0 landscape:border-l lg:border-t-0 lg:border-l 
@@ -150,7 +150,7 @@ const App: React.FC = () => {
                     </div>
                     {/* Horizontal scrolling container for regions */}
                     <div 
-                        className="no-scrollbar flex-1 flex flex-nowrap gap-1.5 overflow-x-auto -mr-1 pr-1" 
+                        className="flex-1 min-w-0 flex flex-wrap gap-1.5" 
                         style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
                     >
                         {REGIONS.map((region) => (
@@ -170,7 +170,7 @@ const App: React.FC = () => {
                  </div>
 
                  {/* Row 2: Tools rearranged: ViewToggle -> Search -> Sort */}
-                 <div className="flex items-center gap-2">
+                 <div className="flex items-center gap-2 min-w-0">
                     
                     {/* 1. View Toggles (Moved to Left) */}
                     <div className="flex-none flex bg-slate-800/50 p-0.5 rounded-lg border border-slate-700/50">
@@ -195,7 +195,7 @@ const App: React.FC = () => {
                     </div>
 
                     {/* 2. Search Input (Middle, Flex Grow) */}
-                    <div className="relative flex-1 group">
+                    <div className="relative flex-1 min-w-0 group">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500 group-focus-within:text-cyan-400 transition-colors" />
                         <input 
                             type="text"

@@ -55,6 +55,15 @@ body {
   background: #94a3b8;
 }
 
+/* Hide the scrollbar entirely (region selector row) */
+@utility no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 /* Respect the iPhone home-indicator safe area */
 @utility pb-safe {
   padding-bottom: env(safe-area-inset-bottom);

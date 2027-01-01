@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { SCREEN_DATA, REGIONS, UI_TEXT } from './constants';
 import { SortOption, ViewMode, Region, Language } from './types';
 import ScreenVisualizer from './components/ScreenVisualizer';
@@ -14,6 +14,16 @@ const App: React.FC = () => {
   const [selectedRegions, setSelectedRegions] = useState<Region[]>(['North']); // Default to North
   const [language, setLanguage] = useState<Language>('zh');
   const [searchQuery, setSearchQuery] = useState('');
+  // Theme follows the device: initial class set pre-paint in index.html,
+  // then track prefers-color-scheme changes live. No manual override.
+  useEffect(() => {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    const onChange = (e: MediaQueryListEvent) => {
+      document.documentElement.classList.toggle('dark', e.matches);
+    };
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
 
   const toggleRegion = (regionId: Region) => {
     setSelectedRegions(prev => 
@@ -80,19 +90,19 @@ const App: React.FC = () => {
   const t = UI_TEXT;
 
   return (
-    <div className="fixed inset-0 bg-slate-950 text-slate-200 flex flex-col overflow-hidden font-sans">
+    <div className="fixed inset-0 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-200 flex flex-col overflow-hidden font-sans">
       {/* Header */}
-      <header className="flex-none h-14 bg-slate-950 border-b border-slate-800 flex items-center justify-between px-4 lg:px-6 z-50">
+      <header className="flex-none h-14 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between px-4 lg:px-6 z-50">
           <div className="flex items-center gap-2 min-w-0">
-            <Clapperboard className="w-5 h-5 text-cyan-500 flex-shrink-0" />
-            <h1 className="text-lg font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent truncate">
+            <Clapperboard className="w-5 h-5 text-cyan-700 dark:text-cyan-500 flex-shrink-0" />
+            <h1 className="text-lg font-bold bg-gradient-to-r from-cyan-600 dark:from-cyan-400 to-blue-600 dark:to-blue-500 bg-clip-text text-transparent truncate">
               {t.appTitle[language]}
             </h1>
           </div>
           
-          <button 
+          <button
             onClick={toggleLanguage}
-            className="flex-none ml-2 p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 hover:border-slate-600 transition-colors text-slate-300"
+            className="flex-none ml-2 p-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700 hover:border-slate-400 dark:hover:border-slate-600 transition-colors text-slate-700 dark:text-slate-300"
             title={language === 'zh' ? 'Switch to English' : '切換為中文'}
           >
             <Languages className="w-5 h-5" />
@@ -107,10 +117,10 @@ const App: React.FC = () => {
             flex-none h-[40vh] landscape:h-auto landscape:flex-1 lg:h-auto lg:flex-1 
             flex flex-col 
             p-0
-            overflow-hidden relative bg-slate-950 z-0
+            overflow-hidden relative bg-slate-50 dark:bg-slate-950 z-0
         ">
             {/* Visualizer Container - Fills remaining height */}
-            <div className="flex-1 relative min-h-0 bg-slate-900/30 overflow-hidden">
+            <div className="flex-1 relative min-h-0 bg-slate-100 dark:bg-slate-900/30 overflow-hidden">
                 {sortedScreens.length > 0 ? (
                    <ScreenVisualizer 
                       screens={sortedScreens} 
@@ -133,14 +143,14 @@ const App: React.FC = () => {
             min-h-0
             w-full landscape:w-[320px] lg:w-[400px] xl:w-[460px] 
             flex flex-col 
-            bg-slate-900/30 border-t border-slate-800 
+            bg-slate-100 dark:bg-slate-900/30 border-t border-slate-200 dark:border-slate-800 
             landscape:border-t-0 landscape:border-l lg:border-t-0 lg:border-l 
             lg:h-full z-10 
             shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.3)] landscape:shadow-xl lg:shadow-xl
         ">
             
             {/* Sidebar Controls (Sticky at top of sidebar) */}
-            <div className="flex-none p-3 space-y-3 border-b border-slate-800 bg-slate-950/50 backdrop-blur-sm z-20">
+            <div className="flex-none p-3 space-y-3 border-b border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-slate-950/50 backdrop-blur-sm z-20">
                  
                  {/* Row 1: Regions (Inline) */}
                  <div className="flex items-center gap-3">
@@ -159,8 +169,8 @@ const App: React.FC = () => {
                                 onClick={() => toggleRegion(region.id)}
                                 className={`flex-none whitespace-nowrap px-2.5 py-1 rounded text-[10px] lg:text-xs font-medium transition-all border ${
                                     selectedRegions.includes(region.id)
-                                        ? 'bg-cyan-600/20 border-cyan-500/50 text-cyan-200'
-                                        : 'bg-slate-800/50 border-transparent text-slate-400 hover:border-slate-700 hover:text-slate-300'
+                                        ? 'bg-cyan-600/20 border-cyan-500/50 text-cyan-800 dark:text-cyan-200'
+                                        : 'bg-slate-100 dark:bg-slate-800/50 border-transparent text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-700 hover:text-slate-700 dark:hover:text-slate-300'
                                 }`}
                             >
                                 {language === 'zh' ? region.label : region.labelEn}
@@ -173,11 +183,11 @@ const App: React.FC = () => {
                  <div className="flex items-center gap-2">
                     
                     {/* 1. View Toggles (Moved to Left) */}
-                    <div className="flex-none flex bg-slate-800/50 p-0.5 rounded-lg border border-slate-700/50">
+                    <div className="flex-none flex bg-slate-100 dark:bg-slate-800/50 p-0.5 rounded-lg border border-slate-300/70 dark:border-slate-700/50">
                         <button
                             onClick={() => setViewMode('table')}
                             className={`p-1.5 rounded-md transition-all ${
-                                viewMode === 'table' ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
+                                viewMode === 'table' ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                             }`}
                             title={t.tableView[language]}
                         >
@@ -186,7 +196,7 @@ const App: React.FC = () => {
                         <button
                             onClick={() => setViewMode('visual')}
                             className={`p-1.5 rounded-md transition-all ${
-                                viewMode === 'visual' ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-400 hover:text-white'
+                                viewMode === 'visual' ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                             }`}
                             title={t.cardView[language]}
                         >
@@ -196,13 +206,13 @@ const App: React.FC = () => {
 
                     {/* 2. Search Input (Middle, Flex Grow) */}
                     <div className="relative flex-1 group">
-                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500 group-focus-within:text-cyan-400 transition-colors" />
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500 group-focus-within:text-cyan-700 dark:group-focus-within:text-cyan-400 transition-colors" />
                         <input 
                             type="text"
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
                             placeholder={t.searchPlaceholder[language]}
-                            className="w-full bg-slate-800/50 border border-slate-700/50 text-slate-200 text-xs rounded-lg pl-8 pr-2 py-1.5 outline-none focus:ring-1 focus:ring-cyan-500 placeholder-slate-600"
+                            className="w-full bg-slate-100 dark:bg-slate-800/50 border border-slate-300/70 dark:border-slate-700/50 text-slate-800 dark:text-slate-200 text-xs rounded-lg pl-8 pr-2 py-1.5 outline-none focus:ring-1 focus:ring-cyan-500 placeholder-slate-400 dark:placeholder-slate-600"
                         />
                     </div>
 
@@ -211,7 +221,7 @@ const App: React.FC = () => {
                         <select 
                             value={sortBy}
                             onChange={(e) => setSortBy(e.target.value as SortOption)}
-                            className="appearance-none bg-slate-800/50 border border-slate-700/50 text-slate-300 text-xs rounded-lg focus:ring-1 focus:ring-cyan-500 block py-1.5 pl-2 pr-6 outline-none cursor-pointer hover:bg-slate-800 transition-colors"
+                            className="appearance-none bg-slate-100 dark:bg-slate-800/50 border border-slate-300/70 dark:border-slate-700/50 text-slate-700 dark:text-slate-300 text-xs rounded-lg focus:ring-1 focus:ring-cyan-500 block py-1.5 pl-2 pr-6 outline-none cursor-pointer hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
                         >
                             <option value="area">{t.sortByArea[language]}</option>
                             <option value="width">{t.sortByWidth[language]}</option>
@@ -225,8 +235,8 @@ const App: React.FC = () => {
             {/* Scrollable List Area */}
             <div className="flex-1 overflow-y-auto p-3 lg:p-4 scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent">
                  {sortedScreens.length === 0 ? (
-                     <div className="text-center py-12 border-2 border-dashed border-slate-800 rounded-xl">
-                        <p className="text-slate-600 text-sm">{t.noRegions[language]}</p>
+                     <div className="text-center py-12 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
+                        <p className="text-slate-500 dark:text-slate-600 text-sm">{t.noRegions[language]}</p>
                     </div>
                 ) : (
                     <div className="animate-fade-in-up pb-safe flex flex-col gap-4">
@@ -257,7 +267,7 @@ const App: React.FC = () => {
             </div>
 
             {/* Footer Source */}
-            <div className="flex-none p-3 border-t border-slate-800 bg-slate-900/50 text-[10px] text-slate-500 flex flex-col items-center gap-2 text-center">
+            <div className="flex-none p-3 border-t border-slate-200 dark:border-slate-800 bg-white/80 dark:bg-slate-900/50 text-[10px] text-slate-500 flex flex-col items-center gap-2 text-center">
                 <div className="flex items-center gap-1">
                      <Info className="w-3 h-3" />
                      <span>{t.source[language]}</span>
@@ -265,7 +275,7 @@ const App: React.FC = () => {
                         href="https://www.ptt.cc/bbs/Theater/M.1577599080.A.684.html" 
                         target="_blank" 
                         rel="noreferrer" 
-                        className="hover:text-cyan-400 transition-colors text-slate-400 underline decoration-slate-700 underline-offset-2"
+                        className="hover:text-cyan-700 dark:hover:text-cyan-400 transition-colors text-slate-600 dark:text-slate-400 underline decoration-slate-300 dark:decoration-slate-700 underline-offset-2"
                      >
                        PTT Theater 板 (st40182)
                      </a>

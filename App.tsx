@@ -141,7 +141,7 @@ const App: React.FC = () => {
         <div className="
             flex-1 lg:flex-none 
             min-h-0
-            w-full landscape:w-[320px] lg:w-[400px] xl:w-[460px] 
+            w-full landscape:w-[360px] lg:w-[440px] xl:w-[500px] 
             flex flex-col 
             bg-slate-100 dark:bg-slate-900/30 border-t border-slate-200 dark:border-slate-800 
             landscape:border-t-0 landscape:border-l lg:border-t-0 lg:border-l 
@@ -158,11 +158,7 @@ const App: React.FC = () => {
                         <MapPin className="w-3 h-3" />
                         <span className="hidden xl:inline">{t.regionsLabel[language]}</span>
                     </div>
-                    {/* Horizontal scrolling container for regions */}
-                    <div 
-                        className="no-scrollbar flex-1 flex flex-nowrap gap-1.5 overflow-x-auto -mr-1 pr-1" 
-                        style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-                    >
+                    <div className="flex-1 min-w-0 flex flex-wrap gap-1.5">
                         {REGIONS.map((region) => (
                             <button
                                 key={region.id}
@@ -180,7 +176,7 @@ const App: React.FC = () => {
                  </div>
 
                  {/* Row 2: Tools rearranged: ViewToggle -> Search -> Sort */}
-                 <div className="flex items-center gap-2">
+                 <div className="flex items-center gap-2 min-w-0 [&>*]:min-w-0">
                     
                     {/* 1. View Toggles (Moved to Left) */}
                     <div className="flex-none flex bg-slate-100 dark:bg-slate-800/50 p-0.5 rounded-lg border border-slate-300/70 dark:border-slate-700/50">
@@ -233,7 +229,7 @@ const App: React.FC = () => {
             </div>
 
             {/* Scrollable List Area */}
-            <div className="flex-1 overflow-y-auto p-3 lg:p-4 scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent">
+            <div className="flex-1 overflow-y-auto p-3 lg:p-4 scrollbar-thin scrollbar-thumb-slate-300 dark:scrollbar-thumb-slate-700 scrollbar-track-transparent">
                  {sortedScreens.length === 0 ? (
                      <div className="text-center py-12 border-2 border-dashed border-slate-200 dark:border-slate-800 rounded-xl">
                         <p className="text-slate-500 dark:text-slate-600 text-sm">{t.noRegions[language]}</p>

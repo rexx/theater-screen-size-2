@@ -78,6 +78,13 @@ body {
   }
 }
 
+@utility scrollbar-thumb-slate-300 {
+  scrollbar-color: var(--color-slate-300) transparent;
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-slate-300);
+  }
+}
+
 @utility scrollbar-thumb-slate-700 {
   scrollbar-color: var(--color-slate-700) transparent;
   &::-webkit-scrollbar-thumb {
